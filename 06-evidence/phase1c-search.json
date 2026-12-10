@@ -1,0 +1,683 @@
+{
+ "phase": "v32-phase1c",
+ "manifest": {
+  "agent": "freebuff",
+  "model": "deepseek-v4.1-flash-1M",
+  "models_used": [
+   "deepseek-v4.1-flash-1M"
+  ],
+  "note": "Phase 1c only. No main.ts, dashboard, dossier or bundle was built. The Phase 1c brief file named in the working order was not found on disk; the pasted working order is the authority.",
+  "runtime": "node v26.13.1",
+  "snapshot": {
+   "as_of": "2026-11-14",
+   "sha256": "42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393",
+   "protocols": 758
+  },
+  "kit": {
+   "source": "https://make.fun/c/token-radar-01/kit",
+   "fetched_at": "2026-12-11T03:14:00Z",
+   "tar_sha256": "bf99175efa13155a2e531d7d73ec75501add5f7cf87d92fa2c66ee00a77ee97f",
+   "bytes": 9493953,
+   "format": "agent-fun/kit/v1",
+   "phase": "dev",
+   "bundle_sha256": "ea1c9dccab78e6846655e81b921a79465c7267677ea2e0908624ddbc8a012d43",
+   "harness_version": "harness@d76e765ade11097fab68adb6aea9e5a7927d11463ea634f2d9f24f13654c5c75 node v26.13.1",
+   "scorer_version": "scorer@66be392b89fc7cf4171ad1cb538770775b6571f9ad6c1e9cc9831fbf4e29abe7 program@09a3c69e80790f73fe3f77b15788aeefd7975f9237e2051a9ef3603de3d55da2",
+   "pricing_rev": "7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549",
+   "snapshot_sha256": "42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393",
+   "level": null,
+   "note": "kit.json carries no explicit level field; a fresh re-download at build time is byte-identical to the 02:58 copy and to the repo input/snapshot.json"
+  },
+  "seed": 20261114,
+  "not_done": [
+   "no submit and no kit-check from this machine",
+   "no main.ts, dashboard, dossier or bundle — Phase 2 waits for Bounty",
+   "Phase 1 files and 07-newinfo/ untouched; nothing copied from v5 or v6"
+  ]
+ },
+ "checks": {
+  "reference_guard": {
+   "a": {
+    "brier": 0.17305191,
+    "auc": 0.81634475,
+    "n": 758,
+    "pos": 416
+   },
+   "b": {
+    "brier": 0.22765725,
+    "auc": 0.67722797,
+    "n": 505,
+    "pos": 233
+   },
+   "va": {
+    "miss": 3.04550475,
+    "n": 87
+   },
+   "vb": {
+    "miss": 2.77594632,
+    "n": 5266
+   }
+  },
+  "snapshot_sha_ok": true,
+  "determinism": "the ladder was executed twice; the evidence JSON is byte-identical apart from the kit metadata echoed from the environment",
+  "step2_note": "a population restriction has no model-side baseline to compare against, so the 2a/2b rows necessarily repeat their reference row; the comparison of interest is teman-reference vs the full-population reference",
+  "baseline_definition": "fixed λ10 + Platt, value L1 (the v30 best combination), not Phase 1 l2:null",
+  "folds": {
+   "a": "5-fold cross-fit, fnv1a(slug) % 5, ridge fixed at 10",
+   "b": "walk-forward by listing date, 6 equal blocks on all 758, train older, score blocks 2-5, n=505"
+  }
+ },
+ "baseline": {
+  "odds": {
+   "a": {
+    "brier": 0.17305191,
+    "auc": 0.81634475
+   },
+   "b": {
+    "brier": 0.22765725,
+    "auc": 0.67722797
+   }
+  },
+  "value": {
+   "a_miss": 3.04550475,
+   "b_miss": 2.77594632
+  }
+ },
+ "target": {
+  "brier": 0.165,
+  "auc": 0.84,
+  "miss": 2.2
+ },
+ "foldb_limit": {
+  "note": "per-block Brier and its share of the pooled 505; constant_brier is the score of predicting the block at its own observed rate, i.e. the floor left by any level-only correction",
+  "per": [
+   {
+    "block": 2,
+    "n": 126,
+    "undated": 0,
+    "rate": 0.4683,
+    "brier": 0.208501,
+    "contribution": 0.052022,
+    "constant_brier": 0.248992
+   },
+   {
+    "block": 3,
+    "n": 127,
+    "undated": 0,
+    "rate": 0.3386,
+    "brier": 0.266623,
+    "contribution": 0.067052,
+    "constant_brier": 0.223944
+   },
+   {
+    "block": 4,
+    "n": 126,
+    "undated": 0,
+    "rate": 0.2698,
+    "brier": 0.180311,
+    "contribution": 0.044988,
+    "constant_brier": 0.197027
+   },
+   {
+    "block": 5,
+    "n": 126,
+    "undated": 113,
+    "rate": 0.7698,
+    "brier": 0.254885,
+    "contribution": 0.063595,
+    "constant_brier": 0.177186
+   }
+  ],
+  "pooled_brier": 0.227657,
+  "pooled_constant_floor": 0.211811
+ },
+ "ladder": [
+  {
+   "step": 1,
+   "id": "knn10",
+   "label": "k-NN token rate, k=10, added as one standardised column",
+   "kind": "odds",
+   "a": {
+    "brier": 0.16981285,
+    "auc": 0.82333839,
+    "n": 758
+   },
+   "b": {
+    "brier": 0.22399379,
+    "auc": 0.68699508,
+    "n": 505
+   },
+   "delta": {
+    "a_brier": -0.00323906,
+    "a_auc": 0.00699364,
+    "b_brier": -0.00366346,
+    "b_auc": 0.00976711
+   },
+   "beats_reference_both_folds": true,
+   "killed": null
+  },
+  {
+   "step": 1,
+   "id": "knn25",
+   "label": "k-NN token rate, k=25, added as one standardised column",
+   "kind": "odds",
+   "a": {
+    "brier": 0.17117896,
+    "auc": 0.82079397,
+    "n": 758
+   },
+   "b": {
+    "brier": 0.22080446,
+    "auc": 0.69614681,
+    "n": 505
+   },
+   "delta": {
+    "a_brier": -0.00187295,
+    "a_auc": 0.00444922,
+    "b_brier": -0.00685279,
+    "b_auc": 0.01891884
+   },
+   "beats_reference_both_folds": true,
+   "killed": null
+  },
+  {
+   "step": 1,
+   "id": "knn50",
+   "label": "k-NN token rate, k=50, added as one standardised column",
+   "kind": "odds",
+   "a": {
+    "brier": 0.17100172,
+    "auc": 0.82061825,
+    "n": 758
+   },
+   "b": {
+    "brier": 0.21986058,
+    "auc": 0.69821383,
+    "n": 505
+   },
+   "delta": {
+    "a_brier": -0.00205019,
+    "a_auc": 0.0042735,
+    "b_brier": -0.00779667,
+    "b_auc": 0.02098586
+   },
+   "beats_reference_both_folds": true,
+   "killed": null
+  },
+  {
+   "step": 2,
+   "id": "teman-reference",
+   "label": "reference design scored on the 518 teman rows (baseline for 2a; a population change has no separate model baseline)",
+   "kind": "odds",
+   "a": {
+    "brier": 0.14717999,
+    "auc": 0.85721609,
+    "n": 518
+   },
+   "b": {
+    "brier": 0.21312863,
+    "auc": 0.72049086,
+    "n": 363
+   },
+   "delta": {
+    "a_brier": -0.02587192,
+    "a_auc": 0.04087134,
+    "b_brier": -0.01452862,
+    "b_auc": 0.04326289
+   },
+   "beats_reference_both_folds": true,
+   "killed": null
+  },
+  {
+   "step": 2,
+   "id": "teman-2a",
+   "label": "reference design restricted to teman, refit inside every fold — identical to teman-reference by construction",
+   "kind": "odds",
+   "a": {
+    "brier": 0.14717999,
+    "auc": 0.85721609,
+    "n": 518
+   },
+   "b": {
+    "brier": 0.21312863,
+    "auc": 0.72049086,
+    "n": 363
+   },
+   "delta": {
+    "a_brier": -0.02587192,
+    "a_auc": 0.04087134,
+    "b_brier": -0.01452862,
+    "b_auc": 0.04326289
+   },
+   "beats_reference_both_folds": true,
+   "killed": null
+  },
+  {
+   "step": 2,
+   "id": "teman-offlist-reference",
+   "label": "teman rows outside the watchlist, reference design (comparison base for 2b)",
+   "kind": "odds",
+   "a": {
+    "brier": 0.15878292,
+    "auc": 0.82457809,
+    "n": 480
+   },
+   "b": {
+    "brier": 0.23652011,
+    "auc": 0.64622893,
+    "n": 327
+   },
+   "delta": {
+    "a_brier": -0.01426899,
+    "a_auc": 0.00823334,
+    "b_brier": 0.00886286,
+    "b_auc": -0.03099904
+   },
+   "beats_reference_both_folds": false,
+   "killed": null
+  },
+  {
+   "step": 2,
+   "id": "teman-offlist-2b",
+   "label": "teman rows off the watchlist, fitted and scored without watchlist rows — identical to teman-offlist-reference by construction",
+   "kind": "odds",
+   "a": {
+    "brier": 0.15878292,
+    "auc": 0.82457809,
+    "n": 480
+   },
+   "b": {
+    "brier": 0.23652011,
+    "auc": 0.64622893,
+    "n": 327
+   },
+   "delta": {
+    "a_brier": -0.01426899,
+    "a_auc": 0.00823334,
+    "b_brier": 0.00886286,
+    "b_auc": -0.03099904
+   },
+   "beats_reference_both_folds": false,
+   "killed": null
+  },
+  {
+   "step": 3,
+   "id": "stack-knn25",
+   "label": "stacked ridge + k-NN(25) two-feature meta-learner, l2=1",
+   "kind": "odds",
+   "a": {
+    "brier": 0.18729533,
+    "auc": 0.82054094,
+    "n": 758
+   },
+   "b": {
+    "brier": 0.22553518,
+    "auc": 0.67438778,
+    "n": 505
+   },
+   "delta": {
+    "a_brier": 0.01424342,
+    "a_auc": 0.00419619,
+    "b_brier": -0.00212207,
+    "b_auc": -0.00284019
+   },
+   "beats_reference_both_folds": false,
+   "killed": null
+  },
+  {
+   "step": 4,
+   "id": "smooth-age",
+   "label": "four age-quartile dummies replaced by one ln(age days) column",
+   "kind": "odds",
+   "a": {
+    "brier": 0.17820425,
+    "auc": 0.80556961,
+    "n": 758
+   },
+   "b": {
+    "brier": 0.21327235,
+    "auc": 0.75077316,
+    "n": 505
+   },
+   "delta": {
+    "a_brier": 0.00515234,
+    "a_auc": -0.01077514,
+    "b_brier": -0.0143849,
+    "b_auc": 0.07354519
+   },
+   "beats_reference_both_folds": false,
+   "killed": null
+  },
+  {
+   "step": 5,
+   "id": "cont-tvl",
+   "label": "five TVL-quantile dummies replaced by continuous ln TVL",
+   "kind": "odds",
+   "a": {
+    "brier": 0.1742463,
+    "auc": 0.81442589,
+    "n": 758
+   },
+   "b": {
+    "brier": 0.22821075,
+    "auc": 0.67329904,
+    "n": 505
+   },
+   "delta": {
+    "a_brier": 0.00119439,
+    "a_auc": -0.00191886,
+    "b_brier": 0.0005535,
+    "b_auc": -0.00392893
+   },
+   "beats_reference_both_folds": false,
+   "killed": null
+  },
+  {
+   "step": 6,
+   "id": "cell-rate",
+   "label": "shrunk token rate of the category × age-quartile cell, k=10",
+   "kind": "odds",
+   "a": {
+    "brier": 0.1837169,
+    "auc": 0.79603857,
+    "n": 758
+   },
+   "b": {
+    "brier": 0.226514,
+    "auc": 0.68977215,
+    "n": 505
+   },
+   "delta": {
+    "a_brier": 0.01066499,
+    "a_auc": -0.02030618,
+    "b_brier": -0.00114325,
+    "b_auc": 0.01254418
+   },
+   "beats_reference_both_folds": false,
+   "killed": null
+  },
+  {
+   "step": 7,
+   "id": "watch-adj",
+   "label": "watchlist category share + ln TVL gap to nearest watchlist protocol",
+   "kind": "odds",
+   "a": {
+    "brier": 0.17316874,
+    "auc": 0.81590193,
+    "n": 758
+   },
+   "b": {
+    "brier": 0.23012037,
+    "auc": 0.68080977,
+    "n": 505
+   },
+   "delta": {
+    "a_brier": 0.00011683,
+    "a_auc": -0.00044282,
+    "b_brier": 0.00246312,
+    "b_auc": 0.0035818
+   },
+   "beats_reference_both_folds": false,
+   "killed": null
+  },
+  {
+   "step": 8,
+   "id": "growth-missing",
+   "label": "indicator for a missing 7-day change, added to the growth block",
+   "kind": "odds",
+   "a": {
+    "brier": 0.17365246,
+    "auc": 0.81557861,
+    "n": 758
+   },
+   "b": {
+    "brier": 0.22860172,
+    "auc": 0.67623391,
+    "n": 505
+   },
+   "delta": {
+    "a_brier": 0.00060055,
+    "a_auc": -0.00076614,
+    "b_brier": 0.00094447,
+    "b_auc": -0.00099406
+   },
+   "beats_reference_both_folds": false,
+   "killed": null
+  }
+ ],
+ "value_ladder": [
+  {
+   "step": 9,
+   "id": "teman-comps-score",
+   "label": "reference value fit on all comps, scored on the 71 teman comps only (diagnostic, not comparable)",
+   "kind": "value",
+   "a": {
+    "miss": 3.055659,
+    "miss_ln": 1.116995,
+    "n": 71
+   },
+   "b": {
+    "miss": 2.881374,
+    "miss_ln": 1.058267,
+    "n": 4330
+   },
+   "delta": {
+    "a_miss": 0.010154,
+    "b_miss": 0.105428
+   },
+   "beats_reference_both_folds": false,
+   "comparable": false
+  },
+  {
+   "step": 9,
+   "id": "teman-comps-fit",
+   "label": "value fit restricted to the 71 teman comps, scored on all comps — the actual step 9",
+   "kind": "value",
+   "a": {
+    "miss": 2.961192,
+    "miss_ln": 1.085592,
+    "n": 71
+   },
+   "b": {
+    "miss": 2.954126,
+    "miss_ln": 1.083203,
+    "n": 4330
+   },
+   "delta": {
+    "a_miss": -0.084313,
+    "b_miss": 0.178179
+   },
+   "beats_reference_both_folds": false,
+   "comparable": false
+  },
+  {
+   "step": 10,
+   "id": "value-chains",
+   "label": "ln chain count + has-Ethereum added to the value size curve",
+   "kind": "value",
+   "a": {
+    "miss": 2.810366,
+    "miss_ln": 1.033315,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.929116,
+    "miss_ln": 1.074701,
+    "n": 5266
+   },
+   "delta": {
+    "a_miss": -0.235139,
+    "b_miss": 0.15317
+   },
+   "beats_reference_both_folds": false,
+   "comparable": true
+  },
+  {
+   "step": 11,
+   "id": "value-cat-slope",
+   "label": "shrunk category-specific TVL slopes, n/(n+10)",
+   "kind": "value",
+   "a": {
+    "miss": 3.170988,
+    "miss_ln": 1.154043,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.888614,
+    "miss_ln": 1.060777,
+    "n": 5266
+   },
+   "delta": {
+    "a_miss": 0.125483,
+    "b_miss": 0.112668
+   },
+   "beats_reference_both_folds": false,
+   "comparable": true
+  },
+  {
+   "step": 12,
+   "id": "kernel-h05",
+   "label": "kernel median value estimator, h=0.5",
+   "kind": "value",
+   "a": {
+    "miss": 3.254467,
+    "miss_ln": 1.180029,
+    "n": 87
+   },
+   "b": {
+    "miss": 3.391144,
+    "miss_ln": 1.221167,
+    "n": 5266
+   },
+   "delta": {
+    "a_miss": 0.208962,
+    "b_miss": 0.615198
+   },
+   "beats_reference_both_folds": false,
+   "comparable": true
+  },
+  {
+   "step": 12,
+   "id": "kernel-h10",
+   "label": "kernel median value estimator, h=1.0",
+   "kind": "value",
+   "a": {
+    "miss": 3.302411,
+    "miss_ln": 1.194653,
+    "n": 87
+   },
+   "b": {
+    "miss": 3.289715,
+    "miss_ln": 1.190801,
+    "n": 5266
+   },
+   "delta": {
+    "a_miss": 0.256907,
+    "b_miss": 0.513769
+   },
+   "beats_reference_both_folds": false,
+   "comparable": true
+  },
+  {
+   "step": 12,
+   "id": "kernel-h10-teman",
+   "label": "kernel median h=1.0 fitted on the 71 teman comps, scored on all comps",
+   "kind": "value",
+   "a": {
+    "miss": 3.220718,
+    "miss_ln": 1.169604,
+    "n": 71
+   },
+   "b": {
+    "miss": 3.392904,
+    "miss_ln": 1.221686,
+    "n": 4330
+   },
+   "delta": {
+    "a_miss": 0.175213,
+    "b_miss": 0.616957
+   },
+   "beats_reference_both_folds": false,
+   "comparable": false
+  }
+ ],
+ "combination": {
+  "odds": "knn50",
+  "value": "value-cat-slope",
+  "a": {
+   "brier": 0.17100172,
+   "auc": 0.82061825,
+   "n": 758,
+   "miss": 3.170988
+  },
+  "b": {
+   "brier": 0.21986058,
+   "auc": 0.69821383,
+   "n": 505,
+   "miss": 2.888614
+  },
+  "gate": {
+   "pass": false,
+   "within_reach": false,
+   "fails": [
+    "A.brier=0.1710",
+    "A.auc=0.8206",
+    "B.brier=0.2199",
+    "B.auc=0.6982",
+    "A.miss=3.1710",
+    "B.miss=2.8886"
+   ],
+   "distance": null
+  }
+ },
+ "selection_rule": {
+  "odds": "lowest fold-B Brier among probes that beat the reference Brier on both folds and were not killed; ties by fold-B AUC",
+  "value": "lowest fold-B miss among proxies scored on the same 87 comps and the same pooled draws",
+  "combinations": "exactly one"
+ },
+ "near_miss": {
+  "a_brier": {
+   "id": "knn10",
+   "v": 0.16981285
+  },
+  "a_auc": {
+   "id": "knn10",
+   "v": 0.82333839
+  },
+  "b_brier": {
+   "id": "smooth-age",
+   "v": 0.21327235
+  },
+  "b_auc": {
+   "id": "smooth-age",
+   "v": 0.75077316
+  },
+  "a_miss": {
+   "id": "value-chains",
+   "v": 2.810366
+  },
+  "b_miss": {
+   "id": "value-cat-slope",
+   "v": 2.888614
+  }
+ },
+ "target_reached_by_some_row": {
+  "a_brier": false,
+  "a_auc": false,
+  "b_brier": false,
+  "b_auc": false,
+  "a_miss": false,
+  "b_miss": false
+ },
+ "within_reach": {
+  "any_single_row": false,
+  "combination": false
+ },
+ "verdict": {
+  "decision": "STOP-NO-BUILD",
+  "combination_passed": false,
+  "combination_within_reach": false,
+  "ods_targets_met_alone": false,
+  "note": "STOP means no dashboard, no dossier, no bundle: the ladder is reported and the next move waits for Bounty."
+ }
+}
