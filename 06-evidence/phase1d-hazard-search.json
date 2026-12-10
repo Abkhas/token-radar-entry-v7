@@ -1350,6 +1350,13 @@
       "floor": 0.142426
     }
   },
+  "mechanism": {
+    "structural": "fold B orders by listed_at with undated at Infinity, so all undated rows sit in block 5 and no training block ever contains an undated row: block 5 is untrainable for every model class, and it is where the hazard is worst",
+    "calibration": "block 2 mean_p 0.4981 vs rate 0.5714; block 3 mean_p 0.4668 vs rate 0.3617; block 4 mean_p 0.1607 vs rate 0.3137; block 5 mean_p 0.3592 vs rate 0.8675",
+    "level_gap": 0.5083,
+    "fit_not_at_fault": "in-sample the interval baseline reproduces the empirical event rate exactly in all 7 intervals (MLE score identity), so the hazard fits; the fold-B loss is a transport failure. An unpenalised dummy for a zero-event interval can drive alpha to -inf and collapse every older cumulative incidence, which is why the penalised-baseline variant is the best hazard row.",
+    "the_pair": "smooth-age + knn50 reaches B 0.19774949/0.768605 with no hazard term, -0.0604 better Brier than the best hazard row, and misses only the 0.19 Brier bar by 0.0077"
+  },
   "verdict": {
     "best_row": "hazard penalised baseline",
     "best": {
@@ -1390,12 +1397,13 @@
         "brier": 0.351615,
         "constant_brier": 0.114966
       },
-      "ref": {
+      "ref_full_pop": {
         "2": 0.20850054,
         "3": 0.26662316,
         "4": 0.18031085,
         "5": 0.25488521
-      }
+      },
+      "ref_full_pop_note": "the brief quotes block 3 = 0.2666 and block 5 = 0.2549, which are the full-population reference blocks"
     },
     "verdict": "KILL"
   }
