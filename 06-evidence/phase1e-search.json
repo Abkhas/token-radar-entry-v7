@@ -1,0 +1,653 @@
+{
+ "phase": "v32-phase1e",
+ "manifest": {
+  "agent": "freebuff",
+  "model": "deepseek-v4.1-flash-1M",
+  "models_used": [
+   "deepseek-v4.1-flash-1M"
+  ],
+  "note": "Phase 1e: value-recipe investigation only. No main.ts, dashboard, dossier or bundle was built.",
+  "runtime": "node v26.13.1",
+  "snapshot": {
+   "as_of": "2026-11-14",
+   "sha256": "42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393",
+   "protocols": 758,
+   "comps": 87
+  },
+  "kit": {
+   "source": "https://make.fun/c/token-radar-01/kit",
+   "path": "input/kit1e/token-radar-01-kit/input/snapshot.json",
+   "tar_sha256": "16ad4d821cdee372239caecfb444e3d6934459ec915f263b60ea334b85ebb2e2",
+   "tar_bytes": 9494084,
+   "kit_sha256": "df767d5236f6e8243108f241d24d2118167af2789420f6f098782acd494dfc63",
+   "format": "agent-fun/kit/v1",
+   "phase": "dev",
+   "bundle_sha256": "ea1c9dccab78e6846655e81b921a79465c7267677ea2e0908624ddbc8a012d43",
+   "harness_version": "harness@d76e765ade11097fab68adb6aea9e5a7927d11463ea634f2d9f24f13654c5c75 node v26.13.1",
+   "scorer_version": "scorer@66be392b89fc7cf4171ad1cb538770775b6571f9ad6c1e9cc9831fbf4e29abe7 program@09a3c69e80790f73fe3f77b15788aeefd7975f9237e2051a9ef3603de3d55da2",
+   "pricing_rev": "7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549",
+   "snapshot_sha256": "42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393",
+   "level": null,
+   "note": "kit.json carries no explicit level field; the fresh tarball bytes differ from Phase 1c's copy but every sealed digest inside it (bundle, harness, scorer, pricing, snapshot) is identical. The snapshot was extracted under the git-ignored input/ tree and is not committed."
+  },
+  "seed": 20261114,
+  "not_done": [
+   "no submit and no kit-check from this machine",
+   "no main.ts, dashboard, dossier or bundle — Phase 2 waits for Bounty",
+   "Phase 1 files, 07-newinfo/, 08-phase1c/ and 09-phase1d/ untouched; 10-phase1e/ is new code"
+  ]
+ },
+ "checks": {
+  "reference_guard": {
+   "expected": {
+    "a": 3.04550475,
+    "b": 2.77594632,
+    "n": {
+     "a": 87,
+     "b": 5266
+    }
+   },
+   "got": {
+    "a": 3.04550475,
+    "b": 2.77594632,
+    "n": {
+     "a": 87,
+     "b": 5266
+    }
+   },
+   "ok": true
+  },
+  "snapshot_sha_ok": true,
+  "huber_recipe_matches_lib": {
+   "max_abs_diff": 0,
+   "checked": 87,
+   "ok": true,
+   "note": "the selected recipe (Huber size curve + shrunken category) rebuilt here reproduces lib/spec.ts fitValue(huber-ln) for every comp"
+  },
+  "folds": {
+   "a": "Phase 1c value fold A: even/odd 2-fold cross-fit on the 87 dated priced comps in snapshot order; a5 is the reported robustness variant, 5-fold keyed on fnv1a(slug) % 5",
+   "b": "Phase 1c value fold B: 200 seeded 70/30 refits (lcg 20261114), residuals pooled over 5,266 draws"
+  }
+ },
+ "selection": {
+  "rule": "start from the size curve; test each candidate term and keep it only if the median miss falls strictly on BOTH folds; a kept term restarts the scan",
+  "candidates": [
+   "shrunk category offsets",
+   "7-day growth",
+   "no-token (listing) age",
+   "chain count"
+  ],
+  "size_curve": {
+   "a": 2.981685,
+   "b": 2.874777
+  },
+  "trace": [
+   {
+    "step": 1,
+    "base": [],
+    "candidate": "cat",
+    "a": {
+     "miss": 3.054207,
+     "miss_ln": 1.11652,
+     "n": 87
+    },
+    "b": {
+     "miss": 2.797032,
+     "miss_ln": 1.028559,
+     "n": 5266
+    },
+    "delta": {
+     "a": 0.072522,
+     "b": -0.077744
+    },
+    "keep": false,
+    "why": "rejected: miss did not fall on both folds (A ×3.0542 vs ×2.9817)"
+   },
+   {
+    "step": 2,
+    "base": [],
+    "candidate": "growth",
+    "a": {
+     "miss": 3.133696,
+     "miss_ln": 1.142213,
+     "n": 87
+    },
+    "b": {
+     "miss": 2.900845,
+     "miss_ln": 1.065002,
+     "n": 5266
+    },
+    "delta": {
+     "a": 0.152011,
+     "b": 0.026069
+    },
+    "keep": false,
+    "why": "rejected: miss did not fall on both folds (A ×3.1337 vs ×2.9817) (B ×2.9008 vs ×2.8748)"
+   },
+   {
+    "step": 3,
+    "base": [],
+    "candidate": "age",
+    "a": {
+     "miss": 3.226149,
+     "miss_ln": 1.171289,
+     "n": 87
+    },
+    "b": {
+     "miss": 3.006345,
+     "miss_ln": 1.100725,
+     "n": 5266
+    },
+    "delta": {
+     "a": 0.244464,
+     "b": 0.131568
+    },
+    "keep": false,
+    "why": "rejected: miss did not fall on both folds (A ×3.2261 vs ×2.9817) (B ×3.0063 vs ×2.8748)"
+   },
+   {
+    "step": 4,
+    "base": [],
+    "candidate": "chains",
+    "a": {
+     "miss": 2.834943,
+     "miss_ln": 1.042022,
+     "n": 87
+    },
+    "b": {
+     "miss": 2.806161,
+     "miss_ln": 1.031817,
+     "n": 5266
+    },
+    "delta": {
+     "a": -0.146743,
+     "b": -0.068616
+    },
+    "keep": true,
+    "why": "median miss fell on both folds (A ×2.8349, B ×2.8062)"
+   },
+   {
+    "step": 5,
+    "base": [
+     "chains"
+    ],
+    "candidate": "cat",
+    "a": {
+     "miss": 2.885687,
+     "miss_ln": 1.059763,
+     "n": 87
+    },
+    "b": {
+     "miss": 2.800091,
+     "miss_ln": 1.029652,
+     "n": 5266
+    },
+    "delta": {
+     "a": 0.050744,
+     "b": -0.00607
+    },
+    "keep": false,
+    "why": "rejected: miss did not fall on both folds (A ×2.8857 vs ×2.8349)"
+   },
+   {
+    "step": 6,
+    "base": [
+     "chains"
+    ],
+    "candidate": "growth",
+    "a": {
+     "miss": 2.726119,
+     "miss_ln": 1.002879,
+     "n": 87
+    },
+    "b": {
+     "miss": 2.852649,
+     "miss_ln": 1.048248,
+     "n": 5266
+    },
+    "delta": {
+     "a": -0.108823,
+     "b": 0.046489
+    },
+    "keep": false,
+    "why": "rejected: miss did not fall on both folds (B ×2.8526 vs ×2.8062)"
+   },
+   {
+    "step": 7,
+    "base": [
+     "chains"
+    ],
+    "candidate": "age",
+    "a": {
+     "miss": 3.148804,
+     "miss_ln": 1.147023,
+     "n": 87
+    },
+    "b": {
+     "miss": 2.964029,
+     "miss_ln": 1.08655,
+     "n": 5266
+    },
+    "delta": {
+     "a": 0.313862,
+     "b": 0.157869
+    },
+    "keep": false,
+    "why": "rejected: miss did not fall on both folds (A ×3.1488 vs ×2.8349) (B ×2.9640 vs ×2.8062)"
+   }
+  ],
+  "selected": [
+   "chains"
+  ],
+  "final": {
+   "a": {
+    "miss": 2.834943,
+    "miss_ln": 1.042022,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.806161,
+    "miss_ln": 1.031817,
+    "n": 5266
+   }
+  },
+  "teman_reported_selection": [
+   "cat"
+  ],
+  "teman_selection_verified": false,
+  "verification_vs_teman": {
+   "rejected_growth": true,
+   "rejected_age": true,
+   "rejected_chains": false,
+   "kept_category": false,
+   "summary": "not reproduced: growth and age were rejected as teman reports, but category was rejected (fold B improved ×2.8748 → ×2.7970 while fold A worsened ×2.9817 → ×3.0542) and chain count was kept (fold A ×2.8349, fold B ×2.8062)"
+  },
+  "note": "The rule selects on the same two folds it is reported on, so the selected row carries selection optimism; the recipe-nested row re-selects inside every training set as a sensitivity. No coefficient was copied: growth, age and chains were tested from scratch and their rejection is shown term by term."
+ },
+ "ladder": [
+  {
+   "id": "ref-l1",
+   "label": "Phase 1c reference: L1 size curve + shrunken category offsets (lib fitValue, l1-ln)",
+   "terms": [
+    "cat"
+   ],
+   "a": {
+    "miss": 3.045505,
+    "miss_ln": 1.113667,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.775946,
+    "miss_ln": 1.020992,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 3.344803,
+    "miss_ln": 1.207408,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": 0,
+    "b_miss": 0
+   }
+  },
+  {
+   "id": "recipe-size",
+   "label": "Huber size curve alone, no category offsets",
+   "terms": [],
+   "a": {
+    "miss": 2.981685,
+    "miss_ln": 1.092489,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.874777,
+    "miss_ln": 1.055975,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 3.05575,
+    "miss_ln": 1.117025,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": -0.06382,
+    "b_miss": 0.09883
+   }
+  },
+  {
+   "id": "recipe+cat",
+   "label": "forward-selection test: size curve + cat — rejected",
+   "terms": [
+    "cat"
+   ],
+   "a": {
+    "miss": 3.054207,
+    "miss_ln": 1.11652,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.797032,
+    "miss_ln": 1.028559,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 3.266436,
+    "miss_ln": 1.1837,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": 0.008702,
+    "b_miss": 0.021086
+   }
+  },
+  {
+   "id": "recipe+growth",
+   "label": "forward-selection test: size curve + growth — rejected",
+   "terms": [
+    "growth"
+   ],
+   "a": {
+    "miss": 3.133696,
+    "miss_ln": 1.142213,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.900845,
+    "miss_ln": 1.065002,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 3.152382,
+    "miss_ln": 1.148158,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": 0.088191,
+    "b_miss": 0.124899
+   }
+  },
+  {
+   "id": "recipe+age",
+   "label": "forward-selection test: size curve + age — rejected",
+   "terms": [
+    "age"
+   ],
+   "a": {
+    "miss": 3.226149,
+    "miss_ln": 1.171289,
+    "n": 87
+   },
+   "b": {
+    "miss": 3.006345,
+    "miss_ln": 1.100725,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 3.27047,
+    "miss_ln": 1.184934,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": 0.180644,
+    "b_miss": 0.230398
+   }
+  },
+  {
+   "id": "recipe+chains",
+   "label": "forward-selection test: size curve + chains — kept",
+   "terms": [
+    "chains"
+   ],
+   "a": {
+    "miss": 2.834943,
+    "miss_ln": 1.042022,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.806161,
+    "miss_ln": 1.031817,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 2.801593,
+    "miss_ln": 1.030188,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": -0.210562,
+    "b_miss": 0.030214
+   }
+  },
+  {
+   "id": "recipe+chains+cat",
+   "label": "forward-selection test: chains + cat — rejected",
+   "terms": [
+    "chains",
+    "cat"
+   ],
+   "a": {
+    "miss": 2.885687,
+    "miss_ln": 1.059763,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.800091,
+    "miss_ln": 1.029652,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 3.036817,
+    "miss_ln": 1.11081,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": -0.159818,
+    "b_miss": 0.024144
+   }
+  },
+  {
+   "id": "recipe+chains+growth",
+   "label": "forward-selection test: chains + growth — rejected",
+   "terms": [
+    "chains",
+    "growth"
+   ],
+   "a": {
+    "miss": 2.726119,
+    "miss_ln": 1.002879,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.852649,
+    "miss_ln": 1.048248,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 3.124996,
+    "miss_ln": 1.139433,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": -0.319386,
+    "b_miss": 0.076703
+   }
+  },
+  {
+   "id": "recipe+chains+age",
+   "label": "forward-selection test: chains + age — rejected",
+   "terms": [
+    "chains",
+    "age"
+   ],
+   "a": {
+    "miss": 3.148804,
+    "miss_ln": 1.147023,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.964029,
+    "miss_ln": 1.08655,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 3.184956,
+    "miss_ln": 1.158439,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": 0.1033,
+    "b_miss": 0.188083
+   }
+  },
+  {
+   "id": "recipe-selected",
+   "label": "selected recipe: chains",
+   "terms": [
+    "chains"
+   ],
+   "selected": true,
+   "a": {
+    "miss": 2.834943,
+    "miss_ln": 1.042022,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.806161,
+    "miss_ln": 1.031817,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 2.801593,
+    "miss_ln": 1.030188,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": -0.210562,
+    "b_miss": 0.030214
+   }
+  },
+  {
+   "id": "recipe-nested",
+   "label": "selection sensitivity: terms chosen per training set on an inner even/odd split, not on the reported folds",
+   "terms": [
+    "chains"
+   ],
+   "a": {
+    "miss": 3.061234,
+    "miss_ln": 1.118818,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.909818,
+    "miss_ln": 1.06809,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 3.236459,
+    "miss_ln": 1.17448,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": 0.015729,
+    "b_miss": 0.133871
+   }
+  },
+  {
+   "id": "value-chains-huber",
+   "label": "floor: Phase 1c's value-chains features (ln chain count + has-Ethereum) refit with the Huber loss instead of L1",
+   "terms": [
+    "chains"
+   ],
+   "a": {
+    "miss": 3.057072,
+    "miss_ln": 1.117458,
+    "n": 87
+   },
+   "b": {
+    "miss": 2.849634,
+    "miss_ln": 1.04719,
+    "n": 5266
+   },
+   "a5": {
+    "miss": 2.91107,
+    "miss_ln": 1.068521,
+    "n": 87
+   },
+   "delta": {
+    "a_miss": 0.011567,
+    "b_miss": 0.073687
+   }
+  }
+ ],
+ "size_curve": {
+  "fitted_on": "all 87 comps (in sample)",
+  "n": 87,
+  "intercept": 8.888956,
+  "slope": 0.411965,
+  "multiple_100m": 0.143267,
+  "implied_mcap_100m": 14326688,
+  "category_offsets": [],
+  "bootstrap": {
+   "refits": 500,
+   "seed": 20261211,
+   "intercept": {
+    "p05": 5.937017,
+    "p50": 8.812759,
+    "p95": 11.72624
+   },
+   "slope": {
+    "p05": 0.250109,
+    "p50": 0.414636,
+    "p95": 0.571679
+   },
+   "multiple_100m": {
+    "p05": 0.100524,
+    "p50": 0.142179,
+    "p95": 0.192046
+   }
+  }
+ },
+ "decision": {
+  "verdict": "KILL",
+  "pass_bar": {
+   "b": 2.4,
+   "a": 2.9
+  },
+  "kill_bar": {
+   "b": 2.8,
+   "a": 3
+  },
+  "candidates": [
+   {
+    "id": "specified",
+    "label": "Huber size curve + shrunk category (teman's recipe)",
+    "fold_a_miss": 3.054207,
+    "fold_b_miss": 2.797032,
+    "verdict": "KILL"
+   },
+   {
+    "id": "selected",
+    "label": "Huber recipe with terms chosen by forward selection here (chains)",
+    "fold_a_miss": 2.834943,
+    "fold_b_miss": 2.806161,
+    "verdict": "KILL"
+   }
+  ],
+  "reasons": [
+   "specified: fold A ×3.0542 above the ×2.9 bar",
+   "specified: fold B ×2.7970 above the ×2.4 bar",
+   "specified: fold A ×3.0542 above the ×3 kill line",
+   "selected: fold B ×2.8062 above the ×2.4 bar",
+   "selected: fold B ×2.8062 at or above the ×2.8 kill line"
+  ],
+  "teman_context": {
+   "walk_forward_reported": 2.2,
+   "loo_reported": 3.63,
+   "ours_fold_a": 3.054207,
+   "ours_fold_b": 2.797032
+  },
+  "note": "the value gap is not in the recipe. The Huber recipe trades one fold for the other: it never clears both bars, and its best reading still sits above the ×2.80 fold-B kill line. No dashboard, no Phase 2 build."
+ },
+ "not_comparable_note": "every ladder row is scored on the same 87 comps and the same 5,266 pooled draws as Phase 1c, so rows compare directly with the ×3.0455 / ×2.7760 reference."
+}
