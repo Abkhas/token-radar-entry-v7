@@ -1,0 +1,636 @@
+{
+ "as_of": "2026-11-14",
+ "model_note": "Pipeline under test on both folds: ridge logistic (strength chosen by inner 3-fold, except the fixed-λ candidate) + Platt recalibration fitted on inner folds only, never on the fold it scores. Value model: Huber on ln ratio with category offsets; fold A is even/odd 2-fold, fold B pools 200 seeded 70/30 refits.",
+ "folds": {
+  "A": "5-fold cross-fit, fold = fnv1a(slug) % 5, inner 3-fold (fnv1a(slug+#i) % 3) picks ridge from 0.1/0.3/1/3/10",
+  "B": "walk-forward by listing date, 6 equal blocks, train on all older blocks and score blocks 2-5 (n=505)",
+  "value_A": "even/odd 2-fold cross-fit on the 87 dated priced rows; each half is fitted on one and scored on the other, pooled",
+  "value_B": "200 seeded 70/30 refits pooled over dated priced rows, seed 20261114 (n=5266 out-of-sample rows)"
+ },
+ "baseline": {
+  "a": {
+   "brier": 0.17668318,
+   "auc": 0.80989232,
+   "n": 758,
+   "pos": 416
+  },
+  "b": {
+   "brier": 0.2297241,
+   "auc": 0.67247854,
+   "n": 505,
+   "pos": 233
+  },
+  "value_a": {
+   "rmse": 1.92295549,
+   "miss": 3.05420704,
+   "missLn": 1.11652,
+   "n": 87
+  },
+  "value_b": {
+   "rmse": 1.89023569,
+   "miss": 2.7970325,
+   "missLn": 1.02855903,
+   "n": 5266
+  }
+ },
+ "phase0": {
+  "snapshot": {
+   "as_of": "2026-11-14",
+   "protocols": 758,
+   "watchlist": 40,
+   "priced": 119,
+   "priced_dated": 87
+  },
+  "decomposition": {
+   "method": "10 quantile bins of the fold-A cross-fit probability",
+   "reliability": 0.00420067,
+   "resolution": 0.0752283,
+   "uncertainty": 0.24761732,
+   "base_rate": 0.54881266,
+   "components_sum": 0.17658969,
+   "residual": 0.00009349,
+   "bins": [
+    {
+     "n": 75,
+     "p": 0.1113,
+     "obs": 0.0667
+    },
+    {
+     "n": 76,
+     "p": 0.2563,
+     "obs": 0.2105
+    },
+    {
+     "n": 76,
+     "p": 0.3568,
+     "obs": 0.3289
+    },
+    {
+     "n": 76,
+     "p": 0.4436,
+     "obs": 0.3421
+    },
+    {
+     "n": 76,
+     "p": 0.5257,
+     "obs": 0.6579
+    },
+    {
+     "n": 75,
+     "p": 0.5993,
+     "obs": 0.68
+    },
+    {
+     "n": 76,
+     "p": 0.6733,
+     "obs": 0.6579
+    },
+    {
+     "n": 76,
+     "p": 0.7433,
+     "obs": 0.7763
+    },
+    {
+     "n": 76,
+     "p": 0.8163,
+     "obs": 0.8553
+    },
+    {
+     "n": 76,
+     "p": 0.9055,
+     "obs": 0.9079
+    }
+   ]
+  },
+  "split": {
+   "a_dated": {
+    "n": 645,
+    "pos": 327,
+    "auc": 0.7988863885523051,
+    "brier": 0.18332846828099933
+   },
+   "a_undated": {
+    "n": 113,
+    "pos": 89,
+    "auc": 0.7579588014981273,
+    "brier": 0.13875211709176727
+   },
+   "a_watchlist": {
+    "n": 40,
+    "pos": 0,
+    "auc": 0.5,
+    "brier": 0.015454716080977435
+   },
+   "a_offlist": {
+    "n": 718,
+    "pos": 416,
+    "auc": 0.7854049923586347,
+    "brier": 0.18566526828603785
+   },
+   "b_dated": {
+    "n": 392,
+    "pos": 144,
+    "auc": 0.7275145609318996,
+    "brier": 0.22518939568558025
+   },
+   "b_undated": {
+    "n": 113,
+    "pos": 89,
+    "auc": 0.7832397003745318,
+    "brier": 0.2454550990498661
+   },
+   "b_watchlist": {
+    "n": 37,
+    "pos": 0,
+    "auc": 0.5,
+    "brier": 0.007654385449878601
+   },
+   "b_offlist": {
+    "n": 468,
+    "pos": 233,
+    "auc": 0.6212948589169939,
+    "brier": 0.24728089111054877
+   }
+  },
+  "split_note": "the watchlist subpopulation holds 40 rows and zero positives in both folds, so its AUC is the 0.5 convention, not a measurement",
+  "teman": {
+   "exclusion_list": [
+    "CEX",
+    "Bridge",
+    "Canonical Bridge",
+    "Liquid Staking",
+    "Liquid Restaking",
+    "Restaked BTC"
+   ],
+   "priced_before": 119,
+   "priced_after": 94,
+   "dated_before": 87,
+   "dated_after": 71,
+   "risk_curators_all": 39,
+   "risk_curators_priced": 1,
+   "risk_curators_priced_no_infra": 1
+  }
+ },
+ "floor": {
+  "floor_usd": 50000000,
+  "under_floor": 439,
+  "ranked_under_floor": 0,
+  "note": "ranking is applied above the floor, so no ranked row can sit under it",
+  "smallest": [
+   {
+    "slug": "nucleus",
+    "tvl": 5007171,
+    "ratio": 9.98567854
+   },
+   {
+    "slug": "cvault-finance",
+    "tvl": 5016411,
+    "ratio": 9.96728538
+   },
+   {
+    "slug": "arcadia-v2",
+    "tvl": 5037281,
+    "ratio": 9.92598983
+   },
+   {
+    "slug": "layerbank",
+    "tvl": 5037673,
+    "ratio": 9.92521746
+   },
+   {
+    "slug": "looped-hype",
+    "tvl": 5045118,
+    "ratio": 9.91057097
+   }
+  ]
+ },
+ "odds": {
+  "baseline": {
+   "a": {
+    "brier": 0.17668318,
+    "auc": 0.80989232,
+    "n": 758,
+    "pos": 416
+   },
+   "b": {
+    "brier": 0.2297241,
+    "auc": 0.67247854,
+    "n": 505,
+    "pos": 233
+   }
+  },
+  "ladder": [
+   {
+    "step": 1,
+    "term": "dated-only population",
+    "detail": "fit and score inside listed rows only; design recut on that population",
+    "k": 56,
+    "a": {
+     "brier": 0.18502572,
+     "auc": 0.79760737,
+     "n": 645,
+     "pos": 327
+    },
+    "b": {
+     "brier": 0.21509865,
+     "auc": 0.75053203,
+     "n": 392,
+     "pos": 144
+    },
+    "dA": 0.00834254,
+    "dB": -0.01462545,
+    "verdict": "rejected",
+    "note": "758-row reference: fold A 0.1767/0.8099, fold B 0.2297/0.6725; scored n falls to 392 on fold B"
+   },
+   {
+    "step": 2,
+    "term": "teman second fold · seeded random 2-fold",
+    "detail": "seed 20261114, the number their protocol would quote",
+    "k": 56,
+    "a": {
+     "brier": 0.17901254,
+     "auc": 0.81370895,
+     "n": 758,
+     "pos": 416
+    },
+    "b": null,
+    "dA": 0.00232936,
+    "dB": null,
+    "verdict": "measurement",
+    "note": "measurement only; fold A column holds the pooled 2-fold Brier and AUC, fold B does not apply"
+   },
+   {
+    "step": 3,
+    "term": "isotonic calibration",
+    "detail": "PAVA on inner out-of-fold logits, refitted inside every training set",
+    "k": 56,
+    "a": {
+     "brier": 0.17846221,
+     "auc": 0.80330283,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.23441391,
+     "auc": 0.66634846,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00177903,
+    "dB": 0.00468981,
+    "verdict": "rejected",
+    "note": "acceptance: Brier falls at least 0.002 on both folds and AUC does not fall on either"
+   },
+   {
+    "step": 8,
+    "term": "ridge strength · fixed λ",
+    "detail": "sweep 3, 10, 30, 100 instead of inner selection",
+    "k": 56,
+    "a": {
+     "brier": 0.17305191,
+     "auc": 0.81634475,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22765725,
+     "auc": 0.67722797,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": -0.00363127,
+    "dB": -0.00206685,
+    "verdict": "accepted",
+    "note": "λ10 is the only fixed strength that beats the inner-selected fit on both folds; λ chosen by this sweep is selection on the scored folds, so read it as an upper bound",
+    "chosen_lambda": 10,
+    "sweep": [
+     {
+      "lambda": 3,
+      "a": {
+       "brier": 0.17336673,
+       "auc": 0.8153818,
+       "n": 758,
+       "pos": 416
+      },
+      "b": {
+       "brier": 0.22895309,
+       "auc": 0.67577632,
+       "n": 505,
+       "pos": 233
+      },
+      "dA": -0.00331645,
+      "dB": -0.00077101
+     },
+     {
+      "lambda": 10,
+      "a": {
+       "brier": 0.17305191,
+       "auc": 0.81634475,
+       "n": 758,
+       "pos": 416
+      },
+      "b": {
+       "brier": 0.22765725,
+       "auc": 0.67722797,
+       "n": 505,
+       "pos": 233
+      },
+      "dA": -0.00363127,
+      "dB": -0.00206685
+     },
+     {
+      "lambda": 30,
+      "a": {
+       "brier": 0.17525518,
+       "auc": 0.81252812,
+       "n": 758,
+       "pos": 416
+      },
+      "b": {
+       "brier": 0.22950836,
+       "auc": 0.66921232,
+       "n": 505,
+       "pos": 233
+      },
+      "dA": -0.001428,
+      "dB": -0.00021573
+     },
+     {
+      "lambda": 100,
+      "a": {
+       "brier": 0.17943489,
+       "auc": 0.80445906,
+       "n": 758,
+       "pos": 416
+      },
+      "b": {
+       "brier": 0.23361337,
+       "auc": 0.65444332,
+       "n": 505,
+       "pos": 233
+      },
+      "dA": 0.00275171,
+      "dB": 0.00388927
+     }
+    ]
+   },
+   {
+    "step": 9,
+    "term": "odds interactions",
+    "detail": "ln TVL x age quartile (4 cols) + listed-before-2022 dummy",
+    "k": 61,
+    "a": {
+     "brier": 0.1760477,
+     "auc": 0.81044759,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.25952214,
+     "auc": 0.6208975,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": -0.00063548,
+    "dB": 0.02979804,
+    "verdict": "rejected",
+    "note": "acceptance: Brier falls 0.002 and AUC rises on both folds"
+   },
+   {
+    "step": 10,
+    "term": "recency weighting · τ 2y",
+    "detail": "exponential half-life on the older training rows",
+    "k": 56,
+    "a": {
+     "brier": 0.17585355,
+     "auc": 0.81109424,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.23089849,
+     "auc": 0.66960679,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": -0.00082963,
+    "dB": 0.00117439,
+    "verdict": "rejected",
+    "note": "acceptance: Brier falls on both folds"
+   },
+   {
+    "step": 10,
+    "term": "recency weighting · τ 4y",
+    "detail": "exponential half-life on the older training rows",
+    "k": 56,
+    "a": {
+     "brier": 0.17608253,
+     "auc": 0.81101693,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.23097978,
+     "auc": 0.66985925,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": -0.00060065,
+    "dB": 0.00125568,
+    "verdict": "rejected",
+    "note": "acceptance: Brier falls on both folds"
+   },
+   {
+    "step": 11,
+    "term": "odds ensemble · ridge + k-NN",
+    "detail": "k=25 on standardised ln TVL, age, growth plus a category-mismatch penalty",
+    "k": 56,
+    "a": {
+     "brier": 0.18569913,
+     "auc": 0.80632169,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.20687281,
+     "auc": 0.77843348,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00901595,
+    "dB": -0.02285129,
+    "verdict": "rejected",
+    "note": "acceptance: Brier falls 0.002 and AUC rises on both folds; no boosting member was fitted because the k-NN member alone did not clear that bar"
+   }
+  ]
+ },
+ "value": {
+  "baseline": {
+   "a": {
+    "rmse": 1.92295549,
+    "miss": 3.05420704,
+    "missLn": 1.11652,
+    "n": 87
+   },
+   "b": {
+    "rmse": 1.89023569,
+    "miss": 2.7970325,
+    "missLn": 1.02855903,
+    "n": 5266
+   }
+  },
+  "n_dated": 87,
+  "n_priced": 119,
+  "ladder": [
+   {
+    "step": 4,
+    "term": "log10 Huber · δ 1.345",
+    "detail": "fit on log10 market cap; miss is 10^|median residual|, not exp of a log10 residual",
+    "a": {
+     "rmse": 0.83933088,
+     "miss": 3.11449234,
+     "missLn": 0.49338727,
+     "n": 87
+    },
+    "b": {
+     "rmse": 0.82135515,
+     "miss": 2.8055713,
+     "missLn": 0.44802131,
+     "n": 5266
+    },
+    "dMissA": 0.0602853,
+    "dMissB": 0.0085388,
+    "verdict": "rejected",
+    "note": "acceptance: median miss falls on both folds; this replaces the v29 row that scored exp on a log10 residual (x9049) and is the corrected metric"
+   },
+   {
+    "step": 5,
+    "term": "L1 / median regression",
+    "detail": "IRLS weight 1/|residual| on the ln curve",
+    "a": {
+     "rmse": 1.92225942,
+     "miss": 3.04550475,
+     "missLn": 1.11366665,
+     "n": 87
+    },
+    "b": {
+     "rmse": 1.88014969,
+     "miss": 2.77594632,
+     "missLn": 1.02099171,
+     "n": 5266
+    },
+    "dMissA": -0.00870229,
+    "dMissB": -0.02108618,
+    "verdict": "accepted",
+    "note": "acceptance: median miss falls on both folds"
+   },
+   {
+    "step": 6,
+    "term": "kinked size curve · knot $100M",
+    "detail": "one extra slope above the knot, Huber δ1.0 below and above",
+    "a": {
+     "rmse": 1.99476432,
+     "miss": 3.20680035,
+     "missLn": 1.16527366,
+     "n": 87
+    },
+    "b": {
+     "rmse": 1.91215725,
+     "miss": 2.99279942,
+     "missLn": 1.09620921,
+     "n": 5266
+    },
+    "dMissA": 0.15259331,
+    "dMissB": 0.19576692,
+    "verdict": "rejected",
+    "note": "acceptance: median miss falls on both folds"
+   },
+   {
+    "step": 6,
+    "term": "kinked size curve · knot $1B",
+    "detail": "one extra slope above the knot, Huber δ1.0 below and above",
+    "a": {
+     "rmse": 1.91231896,
+     "miss": 3.02263248,
+     "missLn": 1.10612814,
+     "n": 87
+    },
+    "b": {
+     "rmse": 2.24805527,
+     "miss": 2.91996575,
+     "missLn": 1.07157189,
+     "n": 5266
+    },
+    "dMissA": -0.03157456,
+    "dMissB": 0.12293325,
+    "verdict": "rejected",
+    "note": "acceptance: median miss falls on both folds"
+   },
+   {
+    "step": 7,
+    "term": "trimmed priced comps",
+    "detail": "fit excludes cap/TVL outside x0.005–x5, score keeps the full dated priced set",
+    "a": {
+     "rmse": 1.90210729,
+     "miss": 2.63519317,
+     "missLn": 0.96895649,
+     "n": 87
+    },
+    "b": {
+     "rmse": 1.89507482,
+     "miss": 2.84059905,
+     "missLn": 1.04401496,
+     "n": 5266
+    },
+    "dMissA": -0.41901387,
+    "dMissB": 0.04356655,
+    "verdict": "rejected",
+    "note": "acceptance: median miss falls on both folds"
+   }
+  ]
+ },
+ "combination": {
+  "step": "combination",
+  "term": "ridge strength · fixed λ + L1 / median regression",
+  "a": {
+   "brier": 0.17305191,
+   "auc": 0.81634475,
+   "n": 758,
+   "pos": 416
+  },
+  "b": {
+   "brier": 0.22765725,
+   "auc": 0.67722797,
+   "n": 505,
+   "pos": 233
+  },
+  "value_a": {
+   "rmse": 1.92225942,
+   "miss": 3.04550475,
+   "missLn": 1.11366665,
+   "n": 87
+  },
+  "value_b": {
+   "rmse": 1.88014969,
+   "miss": 2.77594632,
+   "missLn": 1.02099171,
+   "n": 5266
+  },
+  "verdict": "measured"
+ },
+ "gate": {
+  "targets": {
+   "brier": 0.165,
+   "auc": 0.84,
+   "miss": 2.2
+  },
+  "best_odds_a": 0.17305191,
+  "best_odds_b": 0.22765725,
+  "best_auc_a": 0.81634475,
+  "best_auc_b": 0.67722797,
+  "best_miss_a": 3.04550475,
+  "best_miss_b": 2.77594632,
+  "pass_all": false,
+  "reason": "all three targets are not met on both folds — stop after this ladder; Phase 2 is not built"
+ }
+}

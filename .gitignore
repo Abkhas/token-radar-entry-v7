@@ -1,0 +1,6 @@
+input/
+out/
+dist/
+dossier.json
+node_modules/
+*.tgz
