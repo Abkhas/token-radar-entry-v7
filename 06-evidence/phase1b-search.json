@@ -1,0 +1,1243 @@
+{
+ "phase": "1b",
+ "as_of": "2026-11-14",
+ "model_note": "Pipeline under test on both folds: ridge logistic (strength chosen by inner 3-fold of the training set) + Platt recalibration fitted on inner out-of-fold logits only. Extra cohort columns are built from the training ids of each fold. Value model: listing-era size curve, refitted inside every training split; fold A is even/odd 2-fold, fold B pools 200 seeded 70/30 refits (seed 20261114).",
+ "manifest": {
+  "agent": "FB1",
+  "model": "deepseek-v4.1-flash-1M",
+  "models_used": [
+   "deepseek-v4.1-flash-1M"
+  ],
+  "note": "Every statistic, candidate score and line of code in this run was produced by FB1 on deepseek-v4.1-flash-1M. No other model contributed, and no v5/v6 file was copied.",
+  "runtime": "v26.13.1",
+  "snapshot": {
+   "path": "input/snapshot.json",
+   "sha256": "42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393",
+   "as_of": "2026-11-14",
+   "protocols": 758,
+   "watchlist": 40
+  },
+  "kit": {
+   "level": 188,
+   "tarball_sha256": "e2b0ffde4e7083b76157e48c3fe2a551d1f7e8a12e386c79e9cb73edc43176f9",
+   "kit_sha256": "e59ef8a7c5eb26a9901d893c225651b5a11416f632ff2bcf50e8c8743744b322"
+  },
+  "seed": {
+   "value_fold_b": 20261114,
+   "fold_key": "fnv1a(slug) % 5",
+   "inner_fold": "fnv1a(slug+#i) % 3",
+   "selection_split": "fnv1a(slug+#s) % 3"
+  }
+ },
+ "folds": {
+  "A": "5-fold cross-fit, fold = fnv1a(slug) % 5, inner 3-fold (fnv1a(slug+#i) % 3) picks ridge from 0.1/0.3/1/3/10",
+  "B": "walk-forward by listing date, 6 equal blocks, train on all older blocks and score blocks 2-5 (n=505)",
+  "value_A": "even/odd 2-fold cross-fit on the 87 dated priced rows, pooled",
+  "value_B": "200 seeded 70/30 refits pooled over dated priced rows, seed 20261114"
+ },
+ "checks": {
+  "base_reproduced": true,
+  "base_a": {
+   "brier": 0.17668318,
+   "auc": 0.80989232,
+   "n": 758,
+   "pos": 416
+  },
+  "base_b": {
+   "brier": 0.2297241,
+   "auc": 0.67247854,
+   "n": 505,
+   "pos": 233
+  },
+  "empty_extra_a": {
+   "brier": 0.17668318,
+   "auc": 0.80989232,
+   "n": 758,
+   "pos": 416
+  },
+  "empty_extra_b": {
+   "brier": 0.2297241,
+   "auc": 0.67247854,
+   "n": 505,
+   "pos": 233
+  },
+  "value_ref_reproduced": true,
+  "value_base_a": {
+   "rmse": 1.92295549,
+   "miss": 3.054207,
+   "missLn": 1.11652,
+   "n": 87
+  },
+  "value_base_b": {
+   "rmse": 1.89023569,
+   "miss": 2.797032,
+   "missLn": 1.028559,
+   "n": 5266
+  },
+  "value_l1_a": {
+   "rmse": 1.92225942,
+   "miss": 3.045505,
+   "missLn": 1.113667,
+   "n": 87
+  },
+  "value_l1_b": {
+   "rmse": 1.88014969,
+   "miss": 2.775946,
+   "missLn": 1.020992,
+   "n": 5266
+  }
+ },
+ "baseline": {
+  "a": {
+   "brier": 0.17668318,
+   "auc": 0.80989232,
+   "n": 758,
+   "pos": 416
+  },
+  "b": {
+   "brier": 0.2297241,
+   "auc": 0.67247854,
+   "n": 505,
+   "pos": 233
+  },
+  "value_a": {
+   "rmse": 1.92225942,
+   "miss": 3.045505,
+   "missLn": 1.113667,
+   "n": 87
+  },
+  "value_b": {
+   "rmse": 1.88014969,
+   "miss": 2.775946,
+   "missLn": 1.020992,
+   "n": 5266
+  }
+ },
+ "reference": {
+  "note": "v30 best combination, λ10 + L1 — every candidate is judged against these",
+  "a": {
+   "brier": 0.17305191,
+   "auc": 0.81634475
+  },
+  "b": {
+   "brier": 0.22765725,
+   "auc": 0.67722797
+  },
+  "value_a": {
+   "miss": 3.04550475
+  },
+  "value_b": {
+   "miss": 2.77594632
+  },
+  "honest_baseline_note": "the un-tuned Phase 1 pipeline is weaker (see baseline) and is reported only for reference"
+ },
+ "odds": {
+  "baseline": {
+   "a": {
+    "brier": 0.17668318,
+    "auc": 0.80989232,
+    "n": 758,
+    "pos": 416
+   },
+   "b": {
+    "brier": 0.2297241,
+    "auc": 0.67247854,
+    "n": 505,
+    "pos": 233
+   }
+  },
+  "ladder": [
+   {
+    "step": "1a",
+    "term": "TVL percentile · listing month",
+    "detail": "share of the same listing-month cohort at or below this row, estimated on training rows only",
+    "k": 57,
+    "a": {
+     "brier": 0.1767561,
+     "auc": 0.81029296,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.23398397,
+     "auc": 0.65409619,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00370419,
+    "dB": 0.00632672,
+    "dAucA": -0.00605179,
+    "dAucB": -0.02313178,
+    "vs_honest_dA": 0.00007292,
+    "vs_honest_dB": 0.00425987,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "1b",
+    "term": "TVL percentile · listing year",
+    "detail": "same percentile widened to the listing-year cohort",
+    "k": 57,
+    "a": {
+     "brier": 0.1766448,
+     "auc": 0.80929487,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22981551,
+     "auc": 0.67110578,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00359289,
+    "dB": 0.00215826,
+    "dAucA": -0.00704988,
+    "dAucB": -0.00612219,
+    "vs_honest_dA": -0.00003838,
+    "vs_honest_dB": 0.00009141,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "1c",
+    "term": "value residual percentile · listing year",
+    "detail": "residual of the listing-era value curve, percentile inside the year cohort among priced training rows; unpriced rows sit at the neutral 0.5",
+    "k": 57,
+    "a": {
+     "brier": 0.17733825,
+     "auc": 0.8084725,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22996308,
+     "auc": 0.67187894,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00428634,
+    "dB": 0.00230583,
+    "dAucA": -0.00787225,
+    "dAucB": -0.00534903,
+    "vs_honest_dA": 0.00065506,
+    "vs_honest_dB": 0.00023898,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "1d",
+    "term": "category share at listing month",
+    "detail": "share of the listing-month cohort already in this row's category",
+    "k": 57,
+    "a": {
+     "brier": 0.17584959,
+     "auc": 0.81089041,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.23500103,
+     "auc": 0.66682971,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00279768,
+    "dB": 0.00734378,
+    "dAucA": -0.00545434,
+    "dAucB": -0.01039826,
+    "vs_honest_dA": -0.00083359,
+    "vs_honest_dB": 0.00527693,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "1e",
+    "term": "cohort block (1a+1c+1d)",
+    "detail": "the three cohort terms that survived a standalone read, entered together",
+    "k": 59,
+    "a": {
+     "brier": 0.17683235,
+     "auc": 0.80968848,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.23828373,
+     "auc": 0.64909429,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00378044,
+    "dB": 0.01062648,
+    "dAucA": -0.00665627,
+    "dAucB": -0.02813368,
+    "vs_honest_dA": 0.00014917,
+    "vs_honest_dB": 0.00855963,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "2a",
+    "term": "|change_7d|",
+    "detail": "absolute seven-day move; the base keeps only the sign and the level",
+    "k": 57,
+    "a": {
+     "brier": 0.1756845,
+     "auc": 0.81197284,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.23061546,
+     "auc": 0.66962257,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00263259,
+    "dB": 0.00295821,
+    "dAucA": -0.00437191,
+    "dAucB": -0.0076054,
+    "vs_honest_dA": -0.00099868,
+    "vs_honest_dB": 0.00089137,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "2b",
+    "term": "change_7d x age",
+    "detail": "seven-day move scaled by listing age in years",
+    "k": 57,
+    "a": {
+     "brier": 0.1762059,
+     "auc": 0.81062331,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.2328159,
+     "auc": 0.66476269,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00315399,
+    "dB": 0.00515865,
+    "dAucA": -0.00572144,
+    "dAucB": -0.01246528,
+    "vs_honest_dA": -0.00047729,
+    "vs_honest_dB": 0.0030918,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "2c",
+    "term": "change_7d x ln TVL",
+    "detail": "seven-day move scaled by log TVL",
+    "k": 57,
+    "a": {
+     "brier": 0.17716619,
+     "auc": 0.80979392,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22934668,
+     "auc": 0.67178427,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00411428,
+    "dB": 0.00168943,
+    "dAucA": -0.00655083,
+    "dAucB": -0.0054437,
+    "vs_honest_dA": 0.00048301,
+    "vs_honest_dB": -0.00037742,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "2d",
+    "term": "growth block (2a+2b+2c)",
+    "detail": "all three magnitude terms together",
+    "k": 59,
+    "a": {
+     "brier": 0.17601002,
+     "auc": 0.81139648,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.23379404,
+     "auc": 0.66048662,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00295811,
+    "dB": 0.00613679,
+    "dAucA": -0.00494827,
+    "dAucB": -0.01674135,
+    "vs_honest_dA": -0.00067316,
+    "vs_honest_dB": 0.00406994,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "3a",
+    "term": "ln chain count",
+    "detail": "log of the number of chains the protocol is deployed on",
+    "k": 57,
+    "a": {
+     "brier": 0.17708313,
+     "auc": 0.80887314,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22996482,
+     "auc": 0.67175271,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00403122,
+    "dB": 0.00230757,
+    "dAucA": -0.00747161,
+    "dAucB": -0.00547526,
+    "vs_honest_dA": 0.00039995,
+    "vs_honest_dB": 0.00024072,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "3b",
+    "term": "has Ethereum",
+    "detail": "single flag for an Ethereum deployment",
+    "k": 57,
+    "a": {
+     "brier": 0.17655294,
+     "auc": 0.81020861,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22959601,
+     "auc": 0.67277834,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00350103,
+    "dB": 0.00193876,
+    "dAucA": -0.00613614,
+    "dAucB": -0.00444963,
+    "vs_honest_dA": -0.00013024,
+    "vs_honest_dB": -0.00012809,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "3c",
+    "term": "chain count x ln TVL",
+    "detail": "breadth interacted with size",
+    "k": 57,
+    "a": {
+     "brier": 0.17693812,
+     "auc": 0.80948465,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22993683,
+     "auc": 0.67266789,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00388621,
+    "dB": 0.00227958,
+    "dAucA": -0.0068601,
+    "dAucB": -0.00456008,
+    "vs_honest_dA": 0.00025494,
+    "vs_honest_dB": 0.00021273,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "3d",
+    "term": "breadth block (3a+3b+3c)",
+    "detail": "all three breadth terms together",
+    "k": 59,
+    "a": {
+     "brier": 0.17634436,
+     "auc": 0.81039839,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22988927,
+     "auc": 0.67219452,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00329245,
+    "dB": 0.00223202,
+    "dAucA": -0.00594636,
+    "dAucB": -0.00503345,
+    "vs_honest_dA": -0.00033882,
+    "vs_honest_dB": 0.00016517,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "4a",
+    "term": "version-deploy slug",
+    "detail": "-vN suffix, isVersionDeploy in spec.ts",
+    "k": 57,
+    "a": {
+     "brier": 0.17476068,
+     "auc": 0.81204313,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22680288,
+     "auc": 0.68251389,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00170877,
+    "dB": -0.00085437,
+    "dAucA": -0.00430162,
+    "dAucB": 0.00528592,
+    "vs_honest_dA": -0.0019225,
+    "vs_honest_dB": -0.00292122,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "4b",
+    "term": "staking-wrapper slug",
+    "detail": "isStakingWrapper in spec.ts",
+    "k": 57,
+    "a": {
+     "brier": 0.177308,
+     "auc": 0.80850062,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.23010628,
+     "auc": 0.67112156,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00425609,
+    "dB": 0.00244903,
+    "dAucA": -0.00784413,
+    "dAucB": -0.00610641,
+    "vs_honest_dA": 0.00062482,
+    "vs_honest_dB": 0.00038219,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "4c",
+    "term": "gecko_id present",
+    "detail": "the row is already mapped by CoinGecko",
+    "k": 57,
+    "a": {
+     "brier": 0.14417886,
+     "auc": 0.87676423,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.19009717,
+     "auc": 0.78911575,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": -0.02887305,
+    "dB": -0.03756008,
+    "dAucA": 0.06041948,
+    "dAucB": 0.11188778,
+    "vs_honest_dA": -0.03250432,
+    "vs_honest_dB": -0.03962693,
+    "verdict": "leakage",
+    "counted": false,
+    "note": "QUARANTINED: gecko_id presence implies symbol presence in 158 of 158 rows, so this column is a deterministic subset of the label. Perfectly predictive on any honest split and useless in deployment, because a protocol not yet tracked by the registry cannot carry one. Reported, not counted.",
+    "leakage": true
+   },
+   {
+    "step": "4d",
+    "term": "marker block (4a+4b+4c)",
+    "detail": "all three markers together",
+    "k": 59,
+    "a": {
+     "brier": 0.14076605,
+     "auc": 0.88076361,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.17916841,
+     "auc": 0.81188463,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": -0.03228586,
+    "dB": -0.04848884,
+    "dAucA": 0.06441886,
+    "dAucB": 0.13465666,
+    "vs_honest_dA": -0.03591713,
+    "vs_honest_dB": -0.05055569,
+    "verdict": "leakage",
+    "counted": false,
+    "note": "contaminated by 4c, kept only to show that the block adds nothing over the leaking column alone",
+    "leakage": true
+   },
+   {
+    "step": "4e",
+    "term": "marker block, registry marker removed (4a+4b)",
+    "detail": "version-deploy and staking-wrapper only, the only marker pair that does not encode the label",
+    "k": 58,
+    "a": {
+     "brier": 0.17535561,
+     "auc": 0.81110127,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22721376,
+     "auc": 0.68073088,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.0023037,
+    "dB": -0.00044349,
+    "dAucA": -0.00524348,
+    "dAucB": 0.00350291,
+    "vs_honest_dA": -0.00132757,
+    "vs_honest_dB": -0.00251034,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "5a",
+    "term": "kinkAge flag",
+    "detail": "ln TVL interacted with the four age quartiles, the flag spec.ts already carries",
+    "k": 60,
+    "a": {
+     "brier": 0.17600165,
+     "auc": 0.81061628,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.26049131,
+     "auc": 0.61900404,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00294974,
+    "dB": 0.03283406,
+    "dAucA": -0.00572847,
+    "dAucB": -0.05822393,
+    "vs_honest_dA": -0.00068153,
+    "vs_honest_dB": 0.03076722,
+    "verdict": "rejected",
+    "counted": true,
+    "note": "the v30 ladder ran kinkAge only in tandem with listingEra; this is it alone"
+   },
+   {
+    "step": "5b",
+    "term": "listingEra flag",
+    "detail": "listed before 2022, the flag spec.ts already carries",
+    "k": 57,
+    "a": {
+     "brier": 0.17667456,
+     "auc": 0.81006804,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22901554,
+     "auc": 0.67422999,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00362265,
+    "dB": 0.00135829,
+    "dAucA": -0.00627671,
+    "dAucB": -0.00299798,
+    "vs_honest_dA": -0.00000862,
+    "vs_honest_dB": -0.00070855,
+    "verdict": "rejected",
+    "counted": true,
+    "note": "run alone, as the brief asks"
+   },
+   {
+    "step": "5c",
+    "term": "kinkAge + listingEra",
+    "detail": "both flags, the pairing v30 ran",
+    "k": 61,
+    "a": {
+     "brier": 0.1760477,
+     "auc": 0.81044759,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.25952214,
+     "auc": 0.6208975,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00299579,
+    "dB": 0.03186489,
+    "dAucA": -0.00589716,
+    "dAucB": -0.05633047,
+    "vs_honest_dA": -0.00063548,
+    "vs_honest_dB": 0.02979804,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "5d",
+    "term": "age x ln TVL (continuous)",
+    "detail": "a continuous age interaction rather than quartile dummies",
+    "k": 57,
+    "a": {
+     "brier": 0.17595774,
+     "auc": 0.81086229,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.23020582,
+     "auc": 0.67069553,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00290583,
+    "dB": 0.00254857,
+    "dAucA": -0.00548246,
+    "dAucB": -0.00653244,
+    "vs_honest_dA": -0.00072545,
+    "vs_honest_dB": 0.00048173,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "5e",
+    "term": "age x category (top 4)",
+    "detail": "age slope allowed to differ for the four most common training categories",
+    "k": 60,
+    "a": {
+     "brier": 0.17545677,
+     "auc": 0.81131916,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22990096,
+     "auc": 0.67235231,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00240486,
+    "dB": 0.00224371,
+    "dAucA": -0.00502559,
+    "dAucB": -0.00487566,
+    "vs_honest_dA": -0.00122641,
+    "vs_honest_dB": 0.00017686,
+    "verdict": "rejected",
+    "counted": true,
+    "note": ""
+   },
+   {
+    "step": "6a",
+    "term": "walk-forward-first selection (no registry marker)",
+    "detail": "forward search over the 17-feature pool with gecko_id removed, scored only on an inner older-block slice; the outer fold refits the chosen set from scratch",
+    "k": 73,
+    "a": {
+     "brier": 0.175769,
+     "auc": 0.81088338,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.22922749,
+     "auc": 0.67393019,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": 0.00271709,
+    "dB": 0.00157024,
+    "dAucA": -0.00546137,
+    "dAucB": -0.00329778,
+    "vs_honest_dA": -0.00091418,
+    "vs_honest_dB": -0.00049661,
+    "verdict": "rejected",
+    "counted": true,
+    "note": "selection is nested inside every training set, so no outer test row can influence the choice",
+    "chosen_a": [
+     [
+      "version_deploy",
+      "tvl_pct_month",
+      "abs_growth",
+      "growth_x_age"
+     ],
+     [
+      "version_deploy",
+      "age_x_cat1",
+      "cat_share_month",
+      "growth_x_ln_tvl"
+     ],
+     [
+      "version_deploy",
+      "abs_growth",
+      "growth_x_age",
+      "tvl_pct_month"
+     ],
+     [
+      "version_deploy",
+      "cat_share_month",
+      "growth_x_ln_tvl",
+      "age_x_ln_tvl"
+     ],
+     [
+      "version_deploy",
+      "cat_share_month",
+      "vres_pct_year",
+      "growth_x_ln_tvl"
+     ]
+    ],
+    "chosen_b": [
+     [
+      "tvl_pct_year",
+      "has_ethereum",
+      "version_deploy",
+      "age_x_cat3"
+     ],
+     [
+      "version_deploy",
+      "tvl_pct_year",
+      "ln_chain_count",
+      "has_ethereum"
+     ],
+     [
+      "version_deploy",
+      "growth_x_age",
+      "abs_growth",
+      "vres_pct_year"
+     ],
+     [
+      "abs_growth",
+      "age_x_cat2",
+      "chain_x_ln_tvl",
+      "has_ethereum"
+     ]
+    ],
+    "lambda_a": [
+     3,
+     1,
+     3,
+     1,
+     1
+    ],
+    "lambda_b": [
+     3,
+     3,
+     1,
+     1
+    ]
+   },
+   {
+    "step": "6b",
+    "term": "walk-forward-first selection (pool with gecko_id)",
+    "detail": "same search with the leaking column included",
+    "k": 74,
+    "a": {
+     "brier": 0.1406679,
+     "auc": 0.8805668,
+     "n": 758,
+     "pos": 416
+    },
+    "b": {
+     "brier": 0.18271948,
+     "auc": 0.80356917,
+     "n": 505,
+     "pos": 233
+    },
+    "dA": -0.03238401,
+    "dB": -0.04493777,
+    "dAucA": 0.06422205,
+    "dAucB": 0.1263412,
+    "vs_honest_dA": -0.03601528,
+    "vs_honest_dB": -0.04700462,
+    "verdict": "leakage",
+    "counted": false,
+    "note": "selection takes gecko_id at the first step of practically every fold, confirming that the step-6 gain in the unfiltered run was the leak and not the design",
+    "leakage": true,
+    "chosen_a": [
+     [
+      "gecko_id",
+      "version_deploy",
+      "abs_growth",
+      "age_x_cat1"
+     ],
+     [
+      "gecko_id",
+      "version_deploy",
+      "age_x_cat1",
+      "ln_chain_count"
+     ],
+     [
+      "gecko_id",
+      "version_deploy",
+      "tvl_pct_month",
+      "ln_chain_count"
+     ],
+     [
+      "gecko_id",
+      "version_deploy",
+      "age_x_cat1",
+      "ln_chain_count"
+     ],
+     [
+      "gecko_id",
+      "version_deploy",
+      "age_x_cat1",
+      "cat_share_month"
+     ]
+    ],
+    "chosen_b": [
+     [
+      "gecko_id",
+      "version_deploy",
+      "age_x_cat4",
+      "age_x_cat3"
+     ],
+     [
+      "gecko_id",
+      "version_deploy",
+      "ln_chain_count",
+      "vres_pct_year"
+     ],
+     [
+      "gecko_id",
+      "version_deploy",
+      "age_x_cat2",
+      "age_x_cat3"
+     ],
+     [
+      "gecko_id",
+      "age_x_cat2",
+      "abs_growth",
+      "chain_x_ln_tvl"
+     ]
+    ],
+    "lambda_a": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "lambda_b": [
+     1,
+     1,
+     1,
+     0.1
+    ]
+   }
+  ]
+ },
+ "value": {
+  "baseline": {
+   "a": {
+    "rmse": 1.92225942,
+    "miss": 3.045505,
+    "missLn": 1.113667,
+    "n": 87
+   },
+   "b": {
+    "rmse": 1.88014969,
+    "miss": 2.775946,
+    "missLn": 1.020992,
+    "n": 5266
+   }
+  },
+  "n_dated": 87,
+  "n_priced": 119,
+  "ladder": [
+   {
+    "step": "control",
+    "term": "pooled line only · L1",
+    "detail": "no era structure, no category offsets — the floor the era rows have to beat",
+    "role": "control",
+    "a": {
+     "rmse": 1.93387507,
+     "miss": 3.170988,
+     "missLn": 1.154043,
+     "n": 87
+    },
+    "b": {
+     "rmse": 1.90245731,
+     "miss": 2.84018,
+     "missLn": 1.043867,
+     "n": 5266
+    },
+    "dMissA": 0.125483,
+    "dMissB": 0.064233,
+    "verdict": "rejected",
+    "note": ""
+   },
+   {
+    "step": "control",
+    "term": "pooled line + category offsets · L1",
+    "detail": "the structure the shipped curve already has, without any listing-era term",
+    "role": "control",
+    "a": {
+     "rmse": 1.92096626,
+     "miss": 3.170988,
+     "missLn": 1.154043,
+     "n": 87
+    },
+    "b": {
+     "rmse": 1.89185354,
+     "miss": 2.952275,
+     "missLn": 1.082576,
+     "n": 5266
+    },
+    "dMissA": 0.125483,
+    "dMissB": 0.176329,
+    "verdict": "rejected",
+    "note": ""
+   },
+   {
+    "step": "7a",
+    "term": "listing-era size curve · L1",
+    "detail": "one pooled ln mcap = a + b·ln TVL line, then per-era intercept and slope shrunk by n/(n+8) and within-era category offsets shrunk by n/(n+4); fitted inside every training fold",
+    "role": "candidate",
+    "a": {
+     "rmse": 3.01654131,
+     "miss": 6.931489,
+     "missLn": 1.936075,
+     "n": 87
+    },
+    "b": {
+     "rmse": 3.26778866,
+     "miss": 6.63686,
+     "missLn": 1.892639,
+     "n": 5266
+    },
+    "dMissA": 3.885984,
+    "dMissB": 3.860914,
+    "verdict": "rejected",
+    "note": "the point of this row is transport: the size curve is allowed to differ by listing era"
+   },
+   {
+    "step": "7b",
+    "term": "listing-era size curve · Huber",
+    "detail": "same cohort structure, Huber δ1.0 on ln instead of L1",
+    "role": "candidate",
+    "a": {
+     "rmse": 2.86278787,
+     "miss": 6.049849,
+     "missLn": 1.800033,
+     "n": 87
+    },
+    "b": {
+     "rmse": 3.22834873,
+     "miss": 5.97316,
+     "missLn": 1.787276,
+     "n": 5266
+    },
+    "dMissA": 3.004344,
+    "dMissB": 3.197214,
+    "verdict": "rejected",
+    "note": ""
+   },
+   {
+    "step": "7d",
+    "term": "listing-era intercepts only · L1",
+    "detail": "the same era re-basing with the pooled slope kept fixed, so a thin era can move the level but not the tilt",
+    "role": "candidate",
+    "a": {
+     "rmse": 1.93503153,
+     "miss": 3.421586,
+     "missLn": 1.230104,
+     "n": 87
+    },
+    "b": {
+     "rmse": 1.89178171,
+     "miss": 3.245317,
+     "missLn": 1.177213,
+     "n": 5266
+    },
+    "dMissA": 0.376082,
+    "dMissB": 0.46937,
+    "verdict": "rejected",
+    "note": "the stated change against 7a is the removal of per-era slopes, justified by the slope spread in diagnostics.era_slope"
+   }
+  ]
+ },
+ "diagnostics": {
+  "label": "y = 1 when the protocol carries a symbol in the snapshot",
+  "overall_positive_rate": 0.5488,
+  "registry_marker": {
+   "gecko_id_present": {
+    "n": 158,
+    "positive": 158,
+    "rate": 1
+   },
+   "gecko_id_absent": {
+    "n": 600,
+    "positive": 258,
+    "rate": 0.43
+   },
+   "deterministic_subset": true,
+   "implication": "a row carrying a gecko_id is positive in every case, so the column short-circuits the target rather than informing it"
+  },
+  "version_deploy": {
+   "n": 75,
+   "positive": 64,
+   "rate": 0.8533
+  },
+  "staking_wrapper": {
+   "n": 17,
+   "positive": 9,
+   "rate": 0.5294
+  },
+  "era_slope": {
+   "n_priced_dated": 87,
+   "pooled": {
+    "a": 9.8903,
+    "b": 0.3592
+   },
+   "eras": [
+    {
+     "era": "2022-2024",
+     "n": 50,
+     "a": 9.5335,
+     "b": 0.4732,
+     "weight": 0.862
+    },
+    {
+     "era": "2025+",
+     "n": 30,
+     "a": 10.3004,
+     "b": 0.1633,
+     "weight": 0.789
+    },
+    {
+     "era": "pre2022",
+     "n": 7,
+     "a": 9.6687,
+     "b": 0.3714,
+     "weight": 0.467
+    }
+   ],
+   "slope_spread": 0.3098,
+   "era_max_ln_shift": [
+    {
+     "era": "2022-2024",
+     "max_ln_shift": 0.5559
+    },
+    {
+     "era": "2025+",
+     "max_ln_shift": 0.7307
+    },
+    {
+     "era": "pre2022",
+     "max_ln_shift": 0.0393
+    }
+   ],
+   "worst_row_shift_x": 2.077,
+   "note": "A per-era slope is fitted on a dozen-odd rows, and ln TVL spans nine units, so the tilt alone moves the worst row by x2.08 even at full-sample shrinkage. Across cross-fit folds the slices are smaller and the swing is larger, which is why 7a lands at x6.93 and loses badly to its own control at x3.17."
+  }
+ },
+ "combination": null,
+ "near_miss": {
+  "brier_a": 0.17476068,
+  "brier_b": 0.22680288,
+  "auc_a": 0.81204313,
+  "auc_b": 0.68251389,
+  "miss_a": 3.04550475,
+  "miss_b": 2.77594632
+ },
+ "within_reach": false,
+ "gate": {
+  "targets": {
+   "brier": 0.165,
+   "auc": 0.84,
+   "miss": 2.2
+  },
+  "best_odds_a": 0.17476068,
+  "best_odds_b": 0.22680288,
+  "best_auc_a": 0.81204313,
+  "best_auc_b": 0.68251389,
+  "best_miss_a": 3.045505,
+  "best_miss_b": 2.775946,
+  "best_miss_note": "the minimum over counted rows, and it still equals the v30 λ10 + L1 reference: no value specification in this ladder beat it",
+  "pass_all": false,
+  "passing_candidate": null,
+  "proximity_used": false,
+  "counted_rows": 22,
+  "quarantined_rows": 3,
+  "leakage": {
+   "note": "gecko_id presence implies the label in 158 of 158 rows: the column is a deterministic subset of the target and only exists for protocols the registry already tracks. Every number above is computed without it.",
+   "rows": [
+    {
+     "step": "4c",
+     "term": "gecko_id present",
+     "brier_a": 0.14417886,
+     "brier_b": 0.19009717,
+     "auc_a": 0.87676423,
+     "auc_b": 0.78911575
+    },
+    {
+     "step": "4d",
+     "term": "marker block (4a+4b+4c)",
+     "brier_a": 0.14076605,
+     "brier_b": 0.17916841,
+     "auc_a": 0.88076361,
+     "auc_b": 0.81188463
+    },
+    {
+     "step": "6b",
+     "term": "walk-forward-first selection (pool with gecko_id)",
+     "brier_a": 0.1406679,
+     "brier_b": 0.18271948,
+     "auc_a": 0.8805668,
+     "auc_b": 0.80356917
+    }
+   ],
+   "best": {
+    "brier_a": 0.1406679,
+    "brier_b": 0.17916841,
+    "auc_a": 0.88076361,
+    "auc_b": 0.81188463
+   },
+   "verdict": "quarantined: not new information, not deployable, and not counted"
+  },
+  "reason": "all three targets are not met on both folds by any counted candidate — stop after this ladder; Phase 2 is not built"
+ }
+}
