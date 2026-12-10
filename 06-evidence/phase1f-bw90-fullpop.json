@@ -1,0 +1,314 @@
+{
+  "phase": "1f-bw90-fullpop",
+  "purpose": "independent computation of the bw90 recipe’s full-population numbers, so Bounty can cross-check FB3’s v34 headline numbers before the gate/submit",
+  "not_a_review": "FB3’s repository token-radar-entry-v9 was not read, fetched or touched; this is an independent run of the Phase 1f reference recipe",
+  "recipe": {
+    "id": "bw90",
+    "label": "smooth-age (age bandwidth 90d) + knn50 + ridge",
+    "age_column": "ln(max(age_days, 1) + 90), undated imputed at 365 days then shifted",
+    "knn_column": "training-row k-NN token rate, k = 50, v30 distance (z[ln tvl, age, change_7d], +1 off-category), Laplace (pos+1)/(seen+2)",
+    "model": "ridge logistic, λ10 fixed, Platt calibration on inner 3-fold out-of-fold logits",
+    "folds": {
+      "a": "5-fold cross-fit, fold = fnv1a(slug) % 5, everything refitted inside each training set",
+      "b": "walk-forward: 6 equal blocks by listing date (undated at Infinity), train older blocks, score blocks 2-5"
+    }
+  },
+  "snapshot": {
+    "sha": "42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393",
+    "path": "input/kit1d/token-radar-01-kit/input/snapshot.json",
+    "as_of": "2026-11-14",
+    "sealed": true,
+    "live_market_data_fetched": false
+  },
+  "populations": {
+    "teman": {
+      "rows": 518,
+      "positives": 311
+    },
+    "full": {
+      "rows": 758,
+      "positives": 416
+    }
+  },
+  "reference_implementation": {
+    "repo": "token-radar-entry-v7",
+    "commit": "3bd92e1a",
+    "files": [
+      "11-phase1f/common1f.ts",
+      "11-phase1f/ladder1f.ts"
+    ],
+    "note": "imported read-only; neither file was modified. The bw90 row is ladder1f.ts candidate id \"bw90\" (axis b bw=90, sm=true, k=50, w=null)."
+  },
+  "sanity_check_teman": {
+    "expected": {
+      "a": {
+        "brier": 0.14860869,
+        "auc": 0.853581,
+        "n": 518
+      },
+      "b": {
+        "brier": 0.19680189,
+        "auc": 0.767298,
+        "n": 363
+      }
+    },
+    "got": {
+      "a": {
+        "brier": 0.14860869,
+        "auc": 0.853581,
+        "n": 518,
+        "pos": 311
+      },
+      "b": {
+        "brier": 0.19680189,
+        "auc": 0.767298,
+        "n": 363,
+        "pos": 186
+      }
+    },
+    "checks": {
+      "a_brier": {
+        "got": 0.14860869,
+        "want": 0.14860869,
+        "ok": true
+      },
+      "a_auc": {
+        "got": 0.853581,
+        "want": 0.853581,
+        "ok": true
+      },
+      "b_brier": {
+        "got": 0.19680189,
+        "want": 0.19680189,
+        "ok": true
+      },
+      "b_auc": {
+        "got": 0.767298,
+        "want": 0.767298,
+        "ok": true
+      },
+      "a_n": {
+        "got": 518,
+        "want": 518,
+        "ok": true
+      },
+      "b_n": {
+        "got": 363,
+        "want": 363,
+        "ok": true
+      }
+    },
+    "reproduced": true,
+    "human_4dp": {
+      "a": "0.1486 / 0.8536",
+      "b": "0.1968 / 0.7673"
+    }
+  },
+  "full_population": {
+    "fold_a": {
+      "n": 758,
+      "pos": 416,
+      "brier": 0.17346311,
+      "auc": 0.815881,
+      "digest": "efeca5a679fa918201785bdba19e2151361f68ffeac41e508426a7f9f7d07b39"
+    },
+    "fold_b_walk_forward": {
+      "n": 505,
+      "pos": 233,
+      "brier": 0.20755629,
+      "auc": 0.73804,
+      "digest": "9dc05446da68b381fc17746cd6e46760fa3e5235632b01892aad2f9e81a25aa9",
+      "per_block": [
+        {
+          "block": 2,
+          "n": 126,
+          "undated": 0,
+          "rate": 0.4683,
+          "mean_p": 0.5269,
+          "auc": 0.7291,
+          "brier": 0.209235,
+          "constant_brier": 0.248992
+        },
+        {
+          "block": 3,
+          "n": 127,
+          "undated": 0,
+          "rate": 0.3386,
+          "mean_p": 0.4359,
+          "auc": 0.6733,
+          "brier": 0.223663,
+          "constant_brier": 0.223944
+        },
+        {
+          "block": 4,
+          "n": 126,
+          "undated": 0,
+          "rate": 0.2698,
+          "mean_p": 0.3014,
+          "auc": 0.8574,
+          "brier": 0.141265,
+          "constant_brier": 0.197027
+        },
+        {
+          "block": 5,
+          "n": 126,
+          "undated": 113,
+          "rate": 0.7698,
+          "mean_p": 0.4397,
+          "auc": 0.7906,
+          "brier": 0.255934,
+          "constant_brier": 0.177186
+        }
+      ],
+      "constant_brier_floor": 0.211811
+    }
+  },
+  "walk_forward": {
+    "definition": "fold B: six equal blocks by listing date (undated at Infinity), train on all older blocks, score blocks 2-5",
+    "brier": 0.20755629,
+    "auc": 0.73804,
+    "n": 505,
+    "miss": {
+      "adopted_definition": "the walk-forward Brier: honest time-ordered out-of-fold squared error on blocks 2-5",
+      "value": 0.20755629,
+      "note": "this repo has no separate classifier \"miss\" metric; the \"miss\" used in Phase 1e is the value curve’s multiplicative factor (a different model). If FB3 prints a walk-forward miss on another scale, the threshold confusion and the bar gap below are the cross-checkable companions.",
+      "gap_to_phase1f_pass_bar": 0.01755629,
+      "phase1f_pass_bar": 0.19,
+      "threshold_0_5": {
+        "threshold": 0.5,
+        "n": 505,
+        "tp": 131,
+        "fp": 75,
+        "fn": 102,
+        "tn": 197,
+        "missed": 177,
+        "miss_rate": 0.350495
+      }
+    },
+    "teman_for_reference": {
+      "brier": 0.19680189,
+      "auc": 0.767298,
+      "n": 363,
+      "per_block": [
+        {
+          "block": 2,
+          "n": 84,
+          "undated": 0,
+          "rate": 0.5714,
+          "mean_p": 0.5944,
+          "auc": 0.739,
+          "brier": 0.190114,
+          "constant_brier": 0.244898
+        },
+        {
+          "block": 3,
+          "n": 94,
+          "undated": 0,
+          "rate": 0.3617,
+          "mean_p": 0.5147,
+          "auc": 0.7632,
+          "brier": 0.210117,
+          "constant_brier": 0.230874
+        },
+        {
+          "block": 4,
+          "n": 102,
+          "undated": 0,
+          "rate": 0.3137,
+          "mean_p": 0.2717,
+          "auc": 0.8853,
+          "brier": 0.144923,
+          "constant_brier": 0.215302
+        },
+        {
+          "block": 5,
+          "n": 83,
+          "undated": 72,
+          "rate": 0.8675,
+          "mean_p": 0.4931,
+          "auc": 0.8384,
+          "brier": 0.252245,
+          "constant_brier": 0.114966
+        }
+      ]
+    }
+  },
+  "headline_numbers_for_v34": {
+    "population": "full 758 (fold A) / 505 (fold B walk-forward)",
+    "fold_a_brier": 0.17346311,
+    "fold_a_auc": 0.815881,
+    "walk_forward_brier": 0.20755629,
+    "walk_forward_auc": 0.73804
+  },
+  "verification": {
+    "snapshot_sha_ok": true,
+    "teman_sanity_reproduced_bit_exact": true,
+    "full_population_matches_phase1f_published_bw90_row": true,
+    "full_population_checks": {
+      "a_brier": {
+        "got": 0.17346311,
+        "want": 0.17346311,
+        "ok": true
+      },
+      "a_auc": {
+        "got": 0.815881,
+        "want": 0.815881,
+        "ok": true
+      },
+      "b_brier": {
+        "got": 0.20755629,
+        "want": 0.20755629,
+        "ok": true
+      },
+      "b_auc": {
+        "got": 0.73804,
+        "want": 0.73804,
+        "ok": true
+      },
+      "a_n": {
+        "got": 758,
+        "want": 758,
+        "ok": true
+      },
+      "b_n": {
+        "got": 505,
+        "want": 505,
+        "ok": true
+      }
+    },
+    "published_phase1f_rows": {
+      "teman": {
+        "a": {
+          "brier": 0.14860869,
+          "auc": 0.853581,
+          "n": 518
+        },
+        "b": {
+          "brier": 0.19680189,
+          "auc": 0.767298,
+          "n": 363
+        }
+      },
+      "full": {
+        "a": {
+          "brier": 0.17346311,
+          "auc": 0.815881,
+          "n": 758
+        },
+        "b": {
+          "brier": 0.20755629,
+          "auc": 0.73804,
+          "n": 505
+        }
+      }
+    },
+    "determinism": "fold assignment, ridge grid, k-NN ordering and Platt fit are all fixed; rerunning this file rewrites the same bytes"
+  },
+  "not_done": [
+    "no submission, no kit-check",
+    "no dashboard, dossier or bundle",
+    "no live market data fetched; the sealed 2026-11-14 snapshot only",
+    "FB3’s token-radar-entry-v9 was not touched",
+    "11-phase1f/, 09-phase1d/, 10-phase1e/, Phase 1 files and 07-newinfo/ are unchanged"
+  ]
+}
